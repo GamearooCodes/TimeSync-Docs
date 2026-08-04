@@ -226,6 +226,15 @@ Flat stops are converted into Railroader’s per-train line format (`TRAIN W 1F:
 
 **Purpose:** JSON snapshot of locomotive / fleet style data from the running game.
 
+Each entry in `locomotives` includes existing fields plus:
+
+| Field | Type | Description |
+|--------|------|-------------|
+| `crewId` | string or `null` | Assigned train crew ID from the game (`trainCrewId` on the car), or `null` if unassigned |
+| `crewName` | string or `null` | Display name from `PlayersManager.NameForTrainCrewId`, or `null` if unknown/unassigned |
+
+Other fields (`id`, `number`, `displayName`, `isIdle`, `speed`, `controls`, `position`, etc.) are unchanged.
+
 ---
 
 ### `GET /api/cargo`
@@ -243,6 +252,12 @@ Flat stops are converted into Railroader’s per-train line format (`TRAIN W 1F:
 ### `GET /api/ctc`
 
 **Purpose:** Full CTC board JSON for dispatcher-style UIs.
+
+Each object in `interlockings` may include:
+
+| Field | Description |
+|--------|-------------|
+| `blocks` | Array of `{ "id": string, "isOccupied": boolean }` for CTC blocks on that interlocking (additive; safe to ignore in older clients) |
 
 Prefer **low frequency** polling or explicit refresh.
 
